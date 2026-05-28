@@ -1,0 +1,244 @@
+.product {
+  padding: 56px 0 100px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .product-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* ============== Gallery ============== */
+.gallery {
+  position: sticky;
+  top: 130px; /* keeps gallery in view while user reads details */
+}
+
+@media (max-width: 900px) {
+  .gallery { position: static; }
+}
+
+.gallery-main {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--bg-deep);
+  border-radius: 16px;   /* soft corners as requested */
+}
+
+.gallery-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.gallery-main:hover img {
+  transform: scale(1.03);
+}
+
+.gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.thumb {
+  padding: 0;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--bg-deep);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition: border-color 0.25s var(--ease);
+}
+
+.thumb.active {
+  border-color: var(--text);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.25s var(--ease);
+}
+
+.thumb:not(.active) img { opacity: 0.7; }
+.thumb:hover img { opacity: 1; }
+
+/* ============== Product info ============== */
+.product-info {
+  padding-top: 8px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  margin-bottom: 32px;
+}
+
+.breadcrumb a {
+  transition: color 0.2s var(--ease);
+}
+
+.breadcrumb a:hover { color: var(--text); }
+
+.breadcrumb .crumb-current {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.product-name {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  letter-spacing: -0.025em;
+  line-height: 1.0;
+  margin-bottom: 18px;
+  color: var(--text);
+}
+
+.product-name em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.product-price {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 400;
+  margin-bottom: 28px;
+}
+
+.product-blurb {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--text-dim);
+  margin-bottom: 32px;
+  max-width: 460px;
+}
+
+.divider-line {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 0 28px;
+}
+
+/* Picker rows */
+.picker {
+  margin-bottom: 28px;
+}
+
+.picker-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.picker-value {
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
+/* Color swatches */
+.swatches {
+  display: flex;
+  gap: 12px;
+}
+
+.swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  padding: 3px;
+  border: 1px solid transparent;
+  transition: border-color 0.25s var(--ease);
+}
+
+.swatch.active {
+  border-color: var(--text);
+}
+
+.swatch-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12);
+}
+
+/* Quantity stepper */
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-strong);
+}
+
+.qty button {
+  width: 44px;
+  height: 44px;
+  font-size: 16px;
+  color: var(--text);
+  transition: background 0.2s var(--ease);
+}
+
+.qty button:hover { background: var(--bg-deep); }
+
+.qty span {
+  min-width: 48px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  border-left: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border-strong);
+  padding: 12px 0;
+}
+
+/* Add to bag */
+.add-btn {
+  width: 100%;
+  padding: 22px;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+}
+
+/* Trust details */
+.trust {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.trust li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.trust svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}

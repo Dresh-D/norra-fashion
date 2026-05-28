@@ -1,0 +1,169 @@
+/* ============================================
+   NORRA — Modern minimalist fashion
+   Warm off-white theme, rust accent, sharp corners
+   Distinct from Lumen (tech) and Olea (restaurant)
+   ============================================ */
+
+:root {
+  /* palette */
+  --bg: #f8f6f2;          /* warm off-white */
+  --bg-deep: #efebe3;     /* slightly deeper */
+  --surface: #ffffff;
+  --border: rgba(26, 26, 26, 0.08);
+  --border-strong: rgba(26, 26, 26, 0.18);
+  --text: #1a1a1a;
+  --text-dim: #525252;
+  --text-mute: #9c9c9c;
+
+  /* accent */
+  --accent: #b85c38;      /* terracotta / rust */
+  --accent-dark: #913e25;
+  --accent-soft: #f5e6dd;
+
+  /* type */
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* layout */
+  --container: 1320px;
+  --container-narrow: 980px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  /* `overflow-x: clip` prevents horizontal scroll WITHOUT breaking
+     `position: sticky` on the navbar — `overflow: hidden` would. */
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 15px;
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; background: none; border: none; color: inherit; cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+
+::selection { background: var(--text); color: var(--bg); }
+
+/* ============== Layout ============== */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: var(--container-narrow);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+@media (max-width: 640px) {
+  .container,
+  .container-narrow { padding: 0 22px; }
+}
+
+/* ============== Typography helpers ============== */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  font-weight: 500;
+}
+
+.eyebrow.accent { color: var(--accent); }
+
+.display-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.0;
+  color: var(--text);
+}
+
+.display-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+/* ============== Buttons ============== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 17px 32px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: all 0.3s var(--ease);
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 0;
+}
+
+.btn-primary {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.btn-ghost:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn.is-success {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+/* ============== Reveal helper ============== */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}

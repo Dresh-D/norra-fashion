@@ -1,0 +1,206 @@
+.footer {
+  background: var(--text);
+  color: var(--bg);
+  padding: 100px 0 36px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr;
+  gap: 80px;
+  margin-bottom: 60px;
+}
+
+@media (max-width: 900px) {
+  .footer-top { grid-template-columns: 1fr; gap: 50px; }
+}
+
+.brand-mark {
+  color: var(--bg);
+  margin-bottom: 16px;
+}
+
+.brand-words {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+  color: var(--bg);
+}
+
+.brand-tag {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: rgba(248, 246, 242, 0.6);
+  line-height: 1.55;
+  margin-bottom: 26px;
+}
+
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  font-family: var(--font-sans);
+}
+
+.lang span {
+  color: rgba(248, 246, 242, 0.3);
+}
+
+.lang-btn {
+  background: none;
+  border: none;
+  color: rgba(248, 246, 242, 0.5);
+  cursor: pointer;
+  padding: 0;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color 0.2s var(--ease);
+}
+
+.lang-btn:hover,
+.lang-btn.active { color: var(--bg); }
+
+/* Columns */
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+@media (max-width: 540px) {
+  .footer-cols { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+}
+
+.col-title {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.col a,
+.col button {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: rgba(248, 246, 242, 0.7);
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s var(--ease);
+}
+
+.col a:hover,
+.col button:hover { color: var(--bg); }
+
+/* Quick-action buttons under the brand */
+.quick-actions {
+  display: flex;
+  gap: 8px;
+  margin: 22px 0 22px;
+  flex-wrap: wrap;
+}
+
+.qa-btn {
+  background: rgba(248, 246, 242, 0.08);
+  border: 1px solid rgba(248, 246, 242, 0.15);
+  color: var(--bg);
+  padding: 8px 14px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+
+.qa-btn:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Legal section uses buttons now */
+.legal button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: rgba(248, 246, 242, 0.6);
+  cursor: pointer;
+  transition: color 0.2s var(--ease);
+}
+
+.legal button:hover { color: var(--bg); }
+
+/* Bottom row */
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 28px;
+  border-top: 1px solid rgba(248, 246, 242, 0.1);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.copy {
+  color: rgba(248, 246, 242, 0.5);
+  font-family: var(--font-sans);
+}
+
+.payments {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pay-pill {
+  padding: 4px 10px;
+  border: 1px solid rgba(248, 246, 242, 0.15);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(248, 246, 242, 0.5);
+  text-transform: uppercase;
+}
+
+.legal {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(248, 246, 242, 0.4);
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.legal a {
+  color: rgba(248, 246, 242, 0.6);
+  transition: color 0.2s var(--ease);
+}
+
+.legal a:hover { color: var(--bg); }

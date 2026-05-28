@@ -1,0 +1,104 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(26, 26, 26, 0.4);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+  animation: fade 0.2s ease;
+}
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  background: var(--bg);
+  box-shadow: 0 24px 60px rgba(26, 26, 26, 0.2);
+  padding: 36px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  animation: pop 0.25s var(--ease);
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-sm { max-width: 420px; }
+.modal-md { max-width: 560px; }
+.modal-lg { max-width: 720px; }
+
+@media (max-width: 540px) {
+  .modal-card { padding: 28px 24px; }
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  transition: all 0.2s var(--ease);
+}
+
+.modal-close:hover {
+  color: var(--text);
+  background: var(--bg-deep);
+  border-color: var(--border-strong);
+}
+
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  margin-bottom: 22px;
+  padding-right: 40px;
+}
+
+/* Shared form styling (used by search + account modals) */
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modal-form .field label {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  font-weight: 500;
+}
+
+.modal-form input {
+  padding: 14px 16px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--text);
+  border-radius: 0;
+  transition: border-color 0.2s var(--ease);
+  outline: none;
+}
+
+.modal-form input:focus { border-color: var(--accent); }
+
+.modal-form .btn {
+  align-self: stretch;
+  justify-content: center;
+}
